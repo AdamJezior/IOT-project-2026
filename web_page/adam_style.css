@@ -1,0 +1,100 @@
+.wrap{ 
+ width: 80%;
+ margin: 50px auto;
+ display: flex;
+ flex-direction: column;
+ gap: 20px;
+ border: 2px blue solid;
+  background-color: rgba(82, 219, 112, 0.575)
+}
+.size{
+    text-align: left;
+}
+.controles{
+    border: 2px black solid;
+    margin: 5px; 
+}
+th,td{
+    border: 2px black solid;
+    margin: 5px;
+    text-align: left;
+}
+.container {
+    position: relative;
+    text-align: center;
+    color: black;
+}
+.flexbox{
+    width:100%;
+    margin-bottom:10px;
+    display: flex;
+    justify-content: space-between; 
+}
+.grid-container{
+    display: grid;
+    grid-template-columns:.5fr .5fr;
+    grid-template-rows:  .2fr .6fr .05fr;
+    gap: 10px;
+    column-gap:25px;
+    background-color: rgb(142, 136, 165);
+}
+a{
+  text-decoration: none;
+  color: white;
+
+}
+.set{
+    width: 150px;
+    height: 60px;
+}
+.container {
+   position:sticky;
+   text-align: center;
+   color: black;
+ }
+ .size{
+  margin-top: 40px;
+  margin-right: 70px;
+ }
+ #cels{
+  background-color: white;
+  border: 2px solid black;
+ }
+ #hums{
+  background-color: white;
+  border: 2px solid black;
+ }
+ #title{
+   background-color: antiquewhite;
+   font-size: xx-large;
+   font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif ;
+ }
+.setting{
+  margin: 5px;
+  margin-bottom: 2;
+
+}
+ #celsus{
+  background-color: white;
+  border: 2px solid black;
+ }
+  #humids{
+  background-color: white;
+  border: 2px solid black;
+  }
+  #inside{
+    column-span: .5fr;
+    border: 2PX SOLID black;
+  }
+  #outside{
+    column-span: .5fr;
+    border: 2PX SOLID black;
+  }
+  #common{
+    -ms-grid-row-span: 1fr;
+    border: 2PX SOLID black;
+  }
+  #warning{
+    align-content: center;
+    text-align: center;
+  }

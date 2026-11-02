@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IOT project Room Climate Regulator</title>
+    <link href="adam_style.css" rel="stylesheet">
+    <link href="outputs.html" rel="next">
+</head>
+<body>
+    <!--Header-->
+    <div class="container">
+        
+        <div id="title">Room Climate Regulator</div>
+        <hr>
+         
+        
+    <!--info-->    
+        <h3>About</h3>
+        <p>This page lets you set the target temperature and humidity for you room.</p>
+    <hr>
+    </div> 
+    <div class="controles">
+        <h3>Controller inputs</h3>
+        <div class="flexbox grid-container">
+        <div>
+            <div class="setting">target temperature</div>
+
+            <button onclick="coupT()">increse</button><button onclick="codownT()">reduce</button>
+            <br>
+            <span id="cels">Degrees 15C</span>
+            <br><br>
+            <div class="setting">target humidity</div>
+            <button onclick="coupH()">increse</button><button onclick="codownH()">reduce</button>
+            <br>
+            <span id="hums">Humidity 45%</span>
+
+            <hr>
+            <span id="warnings">Warnings: none</span>
+            <hr>
+            <input type="submit" class="set" value="Set" onclick="set()">
+        </div>
+        </div>
+    </div>
+    </h>
+    </div>
+    </div>
+    
+    
+<div class="container">
+        
+       
+    <!--info-->    
+        <h3>About</h3>
+        <p>This section lets you monitor the values of all the sensors and climate regulators.</p>
+    </div>
+    <hr>
+        <div class="controles">
+        <h3>Sensors</h3>
+        <div class="flexbox grid-container">
+        
+            <div id="inside">
+            <div class="setting">Temperature</div>
+            <span id="celsusin">Internal: 15C</span>
+            <br><br>
+            <div class="setting">Humidity</div>
+            <span id="humidsin">Internal: 45%</span>  
+            <br><br>
+            <div class="setting">Temperature</div>
+            <span id="celsusin">External: 15C</span>
+            <br><br>
+            <div class="setting">Humidity</div>
+            <span id="humidsin">External: 45%</span>   
+            <br><br>
+            </div>
+
+
+            <div id="common">
+            <div class="setting">Carbon sensor</div>
+            <span id="carbon">PPM: 0</span>
+                <br><br>
+            <div class="setting">Fan</div>
+            <span id="humidsin">Status: OFF</span>
+            <br>
+            <span id="">Speed: 0 RPM</span>
+            <br><br>
+            <div class="setting">Window</div>
+            <span id="win_ang">Open by: 0 degrees</span>
+            <br><br>
+            <div class="setting">Heater</div>
+            <span id="heater"> Status:  OFF</span>
+            </div>
+            <span id="warning">Warnings: none</span>
+            </div>
+    </div>
+    </h>
+    </div>
+    </div>
+
+    
+    <script src="adam_sub.js"></script>
+</body>
+</html>
