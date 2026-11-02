@@ -58,7 +58,7 @@ void setup() {
   pinMode(MF_driver, OUTPUT);
   pinMode(MFP_driver, OUTPUT);
   pinMode(MFS_driver, OUTPUT);
-  pinMode(UV_probe, OUTPUT);
+  pinMode(UV_probe, INPUT);
   pinMode(OPEN_WIN_SAFE, INPUT);
   pinMode(CLOSE_WIN_SAFE, INPUT);
   
@@ -77,9 +77,6 @@ void setup() {
 }
 
 void loop(){
-DHT11inT();
-DHT11inH();
-CO2_sensor();
 UV_sense();
 delay(3000);
 }

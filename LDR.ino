@@ -1,6 +1,6 @@
 int UV_sense()
 {
-  float UV_value=(analogRead(UV_probe)/67.3-.09);
+  float UV_value=(analogRead(UV_probe)/44);
   Serial.println("UV index: ");
   Serial.println(UV_value);
   delay(1000);
