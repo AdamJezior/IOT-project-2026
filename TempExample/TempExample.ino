@@ -26,7 +26,7 @@ unsigned long timerDelay = 5000;
 
 
 void handleRoot() {
-  String message= homePagePart1+ homePagePart2 +homePagePart3+ homePageAlt;
+  String message= homePagePart_home+homePagePart_inc+tempin_warn +homePagePart_inh+humidin_warn +homePagePart_exc+tempex_warn +homePagePart_exh+humidex_warn +homePagePart_CO2+co2_warn +homePagePart_fan++homePagePart_rpm+homePagePart_winDeg+homePagePart_heat + homePagePart_css;
   server.send(200,"text/html",message);
 }
 

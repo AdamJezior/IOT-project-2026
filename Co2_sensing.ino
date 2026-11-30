@@ -17,9 +17,3 @@ int CO2_sensor(){
     delay(1000);
     return sensor.getValue();
 }
-
-/* float co_s=(analogRead(CO2_PROBE* .02875)-8.8);
-  Serial.println("CO2 sensor: ");
-  Serial.print(co_s);
-  delay(1000);
-  return co_s;*/

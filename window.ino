@@ -1,9 +1,9 @@
 void handle_safe_O() {
-  analogWrite(MW_driver, 0);
+  analogWrite(E1W, 0);
   close_WIN(win_mem);
 }
 void handle_safe_C() {
-  analogWrite(MW_driver, 0);
+  analogWrite(E1W, 0);
 }
 
 int handle_WIN(bool hums, bool temp, bool op, uint8_t window_deg) {
@@ -58,24 +58,20 @@ int handle_WIN(bool hums, bool temp, bool op, uint8_t window_deg) {
 
 
 void open_WIN(int x) {
-  analogWrite(MW_driver, 200);
-  digitalWrite(MWP_driver, LOW);
-  digitalWrite(MWS_driver, HIGH);
+  analogWrite(E1W, 200);
   for (int i = 0; i < x; i++) {
     delayMicroseconds(10000);
   }
-  digitalWrite(MW_driver, LOW);
+  digitalWrite(E1W, 0);
 }
 
 
 void close_WIN(int x) {
-  analogWrite(MW_driver, 200);
-  digitalWrite(MWS_driver, LOW);
-  digitalWrite(MWP_driver, HIGH);
+  analogWrite(E1W, 200);
   for (int i = 0; i < x; i++) {
     delayMicroseconds(10000);
   }
-  digitalWrite(MF_driver, LOW);
+  digitalWrite(E1W, 0);
 }
 
 void fan(int x, bool test) {
@@ -85,11 +81,10 @@ void fan(int x, bool test) {
   } else {
     a = x;
   }
-  analogWrite(MF_driver, a);
-  digitalWrite(MFP_driver, LOW);
-  digitalWrite(MFS_driver, HIGH);
-  for (int i = 0; i < 50; i++) {
-    delayMicroseconds(10000);
-  }
-  digitalWrite(MF_driver, LOW);
+  analogWrite(E2F, a);
+  return;
+}
+
+void fan_off(){
+  digitalWrite(E2F, LOW);
 }

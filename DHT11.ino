@@ -1,4 +1,3 @@
-
 int DHT11inT() {
  DHT.read(DHT11in_PIN);
  Serial.println("temp: ");
@@ -13,8 +12,6 @@ int DHT11inH() {
  delay(1000);
  return DHT.humidity;
 }
-
-
 int DHT11exT() {
  DHT.read(DHT11ex_PIN);
  Serial.println("temp: ");

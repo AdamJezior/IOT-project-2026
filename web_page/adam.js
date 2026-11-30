@@ -130,8 +130,26 @@ function warning(){
     }
 }
 
-function ret(){
-    fetch(postMessage|"10.66.107.97",JSON.stringify(DATA));
-    
-    return char;
+
+async function getData() {
+  const url = "https://10.66.107.97";
+  try {
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error(`Response status: ${response.status}`);
+    }
+
+    const result = await response.json();
+    console.log(result);
+  } catch (error) {
+    console.error(error.message);
+  }
+}
+
+async function send_data(){
+const response = await fetch("https://10.66.107.97", {
+  method: "POST",
+  body: JSON.stringify({ temperature: counterT }),
+  body: JSON.stringify({ humidity: counterH }),
+});
 }

@@ -1,4 +1,4 @@
-String homePagePart1 = F(R"=====( 
+String homePagePart_home = F(R"=====(
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,59 +9,95 @@ String homePagePart1 = F(R"=====(
     <link href="outputs.html" rel="next">
 </head>
 <body>
-    <var test=ret()></var>
-    <!--Header-->
     <div class="container">
         
-        <div id="title">Room Climate Regulator</div>
-        <hr>
-        </div>  
-        
+       
     <!--info-->    
         <h3>About</h3>
-        <p>This page lets you set the target temperature and humidity for you room.</p>
+        <p>This section lets you monitor the values of all the sensors and climate regulators.</p>
     </div>
     <hr>
-    
-    <div class="controles">
-        <h3>Controller inputs</h3>
+        <div class="controles">
+        <h3>Sensors</h3>
         <div class="flexbox grid-container">
-        <div>
-            <div class="setting">target temperature</div>
-
-            <button onclick="coupT()">increse</button><button onclick="codownT()">reduce</button>
-            <br>
-            <span id="cels">Degrees 15C</span>
+        
+            <div id="inside">
+            <div class="setting">Temperature</div>
+            <span id="celsusin">Internal: 
+)=====");
+                 
+String homePagePart_inc = F(R"=====(
+                C</span>
             <br><br>
-            <div class="setting">target humidity</div>
-            <button onclick="coupH()">increse</button><button onclick="codownH()">reduce</button>
-            <br>
-            <span id="hums">Humidity 45%</span>
+            <div class="setting">Humidity</div>
+            <span id="humidsin">Internal: 
+)=====");
 
-            <hr>
-            <span id="warnings">Warnings: none</span>
-            <hr>
-            <input type="submit" class="set" value="Set" onclick="set()">
-        </div>
-        </div>
+String homePagePart_inh = F(R"=====( 
+                %</span>  
+            <br><br>
+            <div class="setting">Temperature</div>
+            <span id="celsusin">External: 
+)=====");
+        
+String homePagePart_exc = F(R"=====( 
+                C</span>
+            <br><br>
+            <div class="setting">Humidity</div>
+            <span id="humidsin">External: 
+)=====");
+
+String homePagePart_exh = F(R"=====(
+                %</span>   
+            <br><br>
+            </div>
+            <div id="common">
+            <div class="setting">Carbon sensor</div>
+            <span id="carbon">PPM: 
+)=====");
+
+String homePagePart_CO2 = F(R"=====( 
+            </span>
+                <br><br>
+            <div class="setting">Fan</div>
+            <span id="humidsin">Status: 
+ )=====");
+ 
+ String homePagePart_fan = F(R"=====(
+            </span>
+            <br>
+            <span id="">Speed: 
+)=====");
+
+String homePagePart_rpm = F(R"=====(  
+                RPM</span>
+            <br><br>
+            <div class="setting">Window</div>
+            <span id="win_ang">Open by: 
+)====="); 
+
+String homePagePart_winDeg = F(R"=====(                
+                degrees</span>
+            <br><br>
+            <div class="setting">Heater</div>
+            <span id="heater"> Status:  
+)=====");
+
+String homePagePart_heat = F(R"=====(         
+            </span>
+            </div>
+            <span id="warning">Warnings: none</span>
+            </div>
     </div>
     </h>
     </div>
     </div>
-    
-
-    
-    <script src="adam_sub.js"></script>
 </body>
 </html>
 )=====");
 
 
-
-
-
-
-String homePagePart2 = F(R"=====( 
+String homePagePart_css = F(R"=====( 
 <style>
 .wrap{ 
  width: 80%;
@@ -165,221 +201,3 @@ a{
   }
 </style>
 )=====");
-
-
-String homePagePart3 = F(R"=====( 
-<script>
-var c=15,v=45 , warn=0, char='a', hums, tems;
-var counterT=parseInt(c);
-var counterH=parseInt(v);
-
-function coupT()
-{
-    if(counterT>=45){
-        document.getElementById("cels").innerHTML="Degrees 45C";
-        warnings('T',45);
-    }
-    else{
-    ++counterT;
-    document.getElementById("cels").innerHTML="Degrees "+counterT+"C";
-    warnings('a',0);
-    }
-}
-function codownT()
-{
-    if(counterT<=12){
-        document.getElementById("cels").innerHTML="Degrees 12C";
-        warnings('T',12);
-    }
-    else{
-    --counterT;
-    document.getElementById("cels").innerHTML="Degrees "+counterT+"C";
-    warnings('a',0);
-    }
-}
-function coupH()
-{
-    if(counterH>=90){
-        document.getElementById("hums").innerHTML="Humidity 90%";
-        warnings('H',90);
-    }
-    else{
-    counterH+=5;
-    document.getElementById("hums").innerHTML="Humidity "+counterH+"%";
-    warnings('a',0);
-    }
-}
-function codownH()
-{
-    if(counterH<=10){
-        document.getElementById("hums").innerHTML="Humidity 10%";
-        warnings('H',10);
-    }
-    else{
-    counterH-=5;
-    document.getElementById("hums").innerHTML="Humidity "+counterH+"%";
-    warnings('a',0);
-    }
-}
-
-function warnings(char, warn){
-    if(char=='T'){
-        if(warn==12){
-            document.getElementById("warnings").innerHTML="Temperature alert: \nTemperature cannot be set below 12 degrees celcius";
-        }
-        else if(warn==45){
-            document.getElementById("warnings").innerHTML="Temperature alert: \nTemperature cannot be set above 45 degrees celcius";
-        }
-        else{
-            document.getElementById("warnings").innerHTML="Unexpected Temp error";
-            char='a';
-            return;
-        }
-        c=15;
-    }
-    else if(char=='H'){
-        if(warn==90){
-            document.getElementById("warnings").innerHTML="Humidity alert: \nHumidity connot be set above 90%";
-        }
-        else if(warn==10){
-            document.getElementById("warnings").innerHTML="Humidity alert: \nHumidity cannot be set below 10%";
-        }
-        else{
-            document.getElementById("warnings").innerHTML="Unexpected Humidity error";
-            char='a';
-            return;
-        }
-        v=45;
-    }
-    else{
-        document.getElementById("warnings").innerHTML="Warnings: none";
-    }
-    char='a';
-    
-}
-
-function set(){
-    tems=counterT, hums=counterH;
-    window.location.replace("outputs.html");  
-    //send function use sentT and sentH 
-}
-
-function retur(){
-    window.location.replace("adam.html");
-}
-var celcius_in=0.0, humidity_in=0, carbon=0, fan=Boolean, fan_s=0, uv=0, celcius_out=0.0, humidity_out=0, window=0, heat=Boolean;
-
-function celsus(){
-    document.getElementById("celsusin").innerHTML=celcius_in;
-}
-function humids(){
-
-}
-function control(){
-
-}
-function uv(){
-
-}
-function carbon(){
-    
-}
-function warning(){
-    var war;
-    //get function
-    switch(war){
-    case (1):{document.getElementById("warning").innerHTML="Warnings: temperature internaly high";}
-    case (2):{document.getElementById("warning").innerHTML="Warnings: temperature internaly low";}
-
-    case (3):{document.getElementById("warning").innerHTML="Warnings: humidity internaly high";}
-    case (4):{document.getElementById("warning").innerHTML="Warnings: humidity internaly low";}
-
-    case (5):{document.getElementById("warning").innerHTML="Warnings: carbon dioxide warning";}
-    case (6):{document.getElementById("warning").innerHTML="Warnings: carbon dioxide alarm";}
-
-    default:
-        document.getElementById("warning").innerHTML="Warnings: none";
-    }
-}
-
-function ret(){
-    fetch(postMessage|"10.66.107.97",JSON.stringify(DATA));
-    
-    return char;
-}
-
-</script>
-)=====");
-
-
-
-String homePageAlt = F(R"=====(
-    <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Device monitoring</title>
-    <link href="adam.html" rel="prev">
-</head>
-<body>
-<div class="container">
-        
-        <div id="title">Room Climate Regulator</div>
-        <hr>
-        </div>  
-        
-    <!--info-->    
-        <h3>About</h3>
-        <p>This page lets you monitor the values of all the sensors and climate regulators.</p>
-    </div>
-    <hr>
-        <div class="controles">
-        <h3>Sensors</h3>
-        <div class="flexbox grid-container">
-        
-            <div id="inside">
-            <div class="setting">Temperature</div>
-            <span id="celsusin">Internal: 15C</span>
-            <br><br>
-            <div class="setting">Humidity</div>
-            <span id="humidsin">Internal: 45%</span>  
-            </div>
-            
-            <div id="outside">
-            <div class="setting">Temperature</div>
-            <span id="celsusin">External: 15C</span>
-            <br><br>
-            <div class="setting">Humidity</div>
-            <span id="humidsin">External: 45%</span>   
-            <br><br>
-            </div>
-
-
-            <div id="common">
-            <div class="setting">Carbon sensor</div>
-            <span id="carbon">PPM: 0</span>
-                <br><br>
-            <div class="setting">Fan</div>
-            <span id="humidsin">Status: OFF</span>
-            <br>
-            <span id="">Speed: 0 RPM</span>
-            <br><br>
-            <div class="setting">Window</div>
-            <span id="win_ang">Open by: 0 degrees</span>
-            <br><br>
-            <div class="setting">Heater</div>
-            <span id="heater"> Status:  OFF</span>
-            </div>
-
-            <hr>
-            <span id="warning">Warnings: none</span>
-            <hr>
-            <input type="submit" class="set" value="return to settings" onclick="retur()">
-        </div>
-    </div>
-    </h>
-    </div>
-    </div>
-</body>
-    )=====");

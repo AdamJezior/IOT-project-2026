@@ -13,19 +13,13 @@ DFRobot_DHT11 DHT;
 #define DHT11ex_PIN 13
 
 #include "Air_Quality_Sensor.h"
-
 AirQualitySensor sensor(34);
 
-const int MW_driver = 15;  //PWM MOTOR CONTROL for window
-const int MWP_driver = 2;
-const int MWS_driver = 0;
+int E1W = 0;
+int E2F = 17;
+
 
 const int RAD = 5;
-
-const int MF_driver = 4;  //PWM control for fan
-const int MFP_driver = 16;
-const int MFS_driver = 17;
-
 const int UV_probe = 35;   //analog
 
 const int OPEN_WIN_SAFE=5;
@@ -48,21 +42,12 @@ bool win_res = false, temp_res = false, night_res = false;
 
 
 void setup() {
-  // put your setup code here, to run once:
   lcd.begin(16, 2);
-  lcd.setRGB(colorR, colorG, colorB);
+ lcd.setRGB(colorR, colorG, colorB);
   pinMode(RAD, OUTPUT);
-  pinMode(MW_driver, OUTPUT);
-  pinMode(MWP_driver, OUTPUT);
-  pinMode(MWS_driver, OUTPUT);
-  pinMode(MF_driver, OUTPUT);
-  pinMode(MFP_driver, OUTPUT);
-  pinMode(MFS_driver, OUTPUT);
   pinMode(UV_probe, INPUT);
   pinMode(OPEN_WIN_SAFE, INPUT);
   pinMode(CLOSE_WIN_SAFE, INPUT);
-  
-  Serial.begin(115200);
   Serial.begin(9600);
   while (!Serial);
   
@@ -76,13 +61,6 @@ void setup() {
     }
 }
 
-void loop(){
-UV_sense();
-delay(3000);
-}
-
-
-/*
 void loop() {
   co2_warn = CO2_sensor();
   uv_warn = UV_sense();
@@ -94,7 +72,7 @@ void loop() {
   attachInterrupt(digitalPinToInterrupt(OPEN_WIN_SAFE),handle_safe_O, LOW);
   attachInterrupt(digitalPinToInterrupt(CLOSE_WIN_SAFE),handle_safe_C, LOW);
 
-  if (co2_warn >= 800 && co2_warn <= 1200) {  //carbon logic
+  if (co2_warn >= 800 || co2_warn <= 1200) {  //carbon logic
     window_deg=30;
     win_mem+=handle_WIN(win_res, temp_res, true, window_deg);
   } else if (co2_warn >= 1200) {
@@ -103,9 +81,10 @@ void loop() {
     fan(255, night_res);
   }
 
-  if (tempin_warn >= 5 && tempin_warn >= -8) {  //internal temp logic
+  if (tempin_warn >= 5 || tempin_warn >= -8) {  //internal temp logic
   window_deg=15;
   win_mem+=handle_WIN(win_res, temp_res, true, window_deg);
+  fan(120, night_res);
   } else if (tempin_warn <= -8) {
     window_deg=15;
     win_mem+=handle_WIN(win_res, temp_res, false, window_deg);
@@ -113,7 +92,7 @@ void loop() {
     fan(120, night_res);
   }
 
-  if (humidin_warn >= 15 && humidin_warn <= -10) {  //inernal humidity logic
+  if (humidin_warn >= 15 || humidin_warn <= -10) {  //inernal humidity logic
     analogWrite(RAD, 102);
     fan(100, night_res);
   } else if (humidin_warn <= -10) {
@@ -132,8 +111,7 @@ void loop() {
     night_res = true;
   }
   delay(2000);
+  if(co2_warn <= 800 && tempin_warn <= 5 && tempin_warn >= -8 && humidin_warn <= 15 && humidin_warn >= -10){
+    fan_off();
+  }
 }
-
-/*
-reminder: check fan datasheet for fan speed to calculate PWM control to RPM ratio
-*/
