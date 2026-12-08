@@ -4,12 +4,12 @@ String homePagePart_home = F(R"=====(
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IOT project Room Climate Regulator</title>
+    <title>Device monitoring</title>
     <link href="adam_style.css" rel="stylesheet">
-    <link href="outputs.html" rel="next">
+    <link href="adam.html" rel="prev">
 </head>
 <body>
-    <div class="container">
+<div class="container">
         
        
     <!--info-->    
@@ -22,68 +22,37 @@ String homePagePart_home = F(R"=====(
         <div class="flexbox grid-container">
         
             <div id="inside">
-            <div class="setting">Temperature</div>
-            <span id="celsusin">Internal: 
-)=====");
-                 
-String homePagePart_inc = F(R"=====(
-                C</span>
+            <div class="setting">Internal Temperature:</div> 
+                <iframe width="450" height="260" style="border: 1px solid #cccccc;" src="https://thingspeak.com/channels/3599952/charts/1?bgcolor=%23ffffff&color=%23d62020&dynamic=true&results=60&title=Internal+Temperature&type=line&xaxis=Time&yaxis=Temp+%28C%29"></iframe>
+            </span>
             <br><br>
-            <div class="setting">Humidity</div>
-            <span id="humidsin">Internal: 
-)=====");
-
-String homePagePart_inh = F(R"=====( 
-                %</span>  
+            <div class="setting">Internal Humidity:</div>
+                <iframe width="450" height="260" style="border: 1px solid #cccccc;" src="https://thingspeak.com/channels/3599952/charts/2?bgcolor=%23ffffff&color=%23d62020&dynamic=true&results=60&title=Internal+Humidity&type=line&xaxis=Time&yaxis=Humidity+%28%25%29"></iframe>
+            </span>  
             <br><br>
-            <div class="setting">Temperature</div>
-            <span id="celsusin">External: 
-)=====");
-        
-String homePagePart_exc = F(R"=====( 
-                C</span>
+            <div class="setting">External Temperature:</div>
+                <iframe width="450" height="260" style="border: 1px solid #cccccc;" src="https://thingspeak.com/channels/3599952/charts/6?bgcolor=%23ffffff&color=%23d62020&dynamic=true&results=60&title=External+Temperature&type=line&xaxis=Time&yaxis=Temp+%28C%29"></iframe>
+                </span>
             <br><br>
-            <div class="setting">Humidity</div>
-            <span id="humidsin">External: 
-)=====");
-
-String homePagePart_exh = F(R"=====(
-                %</span>   
+            <div class="setting">External Humidity:</div>
+                <iframe width="450" height="260" style="border: 1px solid #cccccc;" src="https://thingspeak.com/channels/3599952/charts/7?bgcolor=%23ffffff&color=%23d62020&dynamic=true&results=60&title=External+Humidity&type=line&xaxis=Time&yaxis=Humidity+%28%25%29"></iframe>
+                </span>   
             <br><br>
             </div>
+
+
             <div id="common">
             <div class="setting">Carbon sensor</div>
-            <span id="carbon">PPM: 
-)=====");
-
-String homePagePart_CO2 = F(R"=====( 
+            <span id="carbon"> 
+                    <iframe width="450" height="260" style="border: 1px solid #cccccc;" src="https://thingspeak.com/channels/3599952/charts/3?bgcolor=%23ffffff&color=%23d62020&dynamic=true&results=60&title=CO2+Sensor&type=line&xaxis=Time&yaxis=CO2+%28PPM%29"></iframe>
             </span>
                 <br><br>
-            <div class="setting">Fan</div>
-            <span id="humidsin">Status: 
- )=====");
- 
- String homePagePart_fan = F(R"=====(
-            </span>
-            <br>
-            <span id="">Speed: 
-)=====");
-
-String homePagePart_rpm = F(R"=====(  
-                RPM</span>
+            <span id="">Fan speed: 
+                <iframe width="450" height="260" style="border: 1px solid #cccccc;" src="https://thingspeak.com/channels/3599952/charts/5?bgcolor=%23ffffff&color=%23d62020&dynamic=true&results=60&title=Fan+speed&type=line&xaxis=Time&yaxis=speed+%28RPM%29"></iframe>
+                </span>
             <br><br>
-            <div class="setting">Window</div>
-            <span id="win_ang">Open by: 
-)====="); 
-
-String homePagePart_winDeg = F(R"=====(                
-                degrees</span>
-            <br><br>
-            <div class="setting">Heater</div>
-            <span id="heater"> Status:  
-)=====");
-
-String homePagePart_heat = F(R"=====(         
+            <div class="setting">Heater status:</div>
+                <iframe width="450" height="260" style="border: 1px solid #cccccc;" src="https://thingspeak.com/channels/3599952/widgets/1341276"></iframe>
             </span>
             </div>
             <span id="warning">Warnings: none</span>
@@ -93,7 +62,8 @@ String homePagePart_heat = F(R"=====(
     </div>
     </div>
 </body>
-</html>
+
+
 )=====");
 
 
