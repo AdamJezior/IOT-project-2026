@@ -37,6 +37,7 @@ th,td{
     gap: 10px;
     column-gap:25px;
     background-color: rgb(142, 136, 165);
+    margin-bottom: 10px;
 }
 a{
   text-decoration: none;

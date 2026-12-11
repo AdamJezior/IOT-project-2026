@@ -31,7 +31,7 @@ String homePagePart_home = F(R"=====(
             </span>  
             <br><br>
             <div class="setting">External Temperature:</div>
-                <iframe width="450" height="260" style="border: 1px solid #cccccc;" src="https://thingspeak.com/channels/3599952/charts/6?bgcolor=%23ffffff&color=%23d62020&dynamic=true&results=60&title=External+Temperature&type=line&xaxis=Time&yaxis=Temp+%28C%29"></iframe>
+                <iframe width="450" height="260" style="border: 1px solid #cccccc;" src="https://thingspeak.com/channels/3599952/charts/8?bgcolor=%23ffffff&color=%23d62020&dynamic=true&results=60&title=External+Temperature&type=line&xaxis=Time&yaxis=Temp+%28C%29"></iframe>
                 </span>
             <br><br>
             <div class="setting">External Humidity:</div>
@@ -54,9 +54,7 @@ String homePagePart_home = F(R"=====(
             <div class="setting">Heater status:</div>
                 <iframe width="450" height="260" style="border: 1px solid #cccccc;" src="https://thingspeak.com/channels/3599952/widgets/1341276"></iframe>
             </span>
-            </div>
-            <span id="warning">Warnings: none</span>
-            </div>
+            
     </div>
     </h>
     </div>

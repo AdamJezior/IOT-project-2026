@@ -44,7 +44,6 @@ int E1W = 16;
 int E2F = 17;
 
 const int RAD = 5;
-const int UV_probe = 26;
 bool fan_stat;
 int RPM;
 
@@ -55,20 +54,20 @@ int RPM;
 char pass[] = SECRET_PASS;  // your network password
 int keyIndex = 0;           // your network key Index number (needed only for WEP)
 WiFiClient client;
+int field[8] = {1,2,3,4,5,6,7,8};
 
 unsigned long myChannelNumber = SECRET_CH_ID;
 const char *myWriteAPIKey = SECRET_WRITE_APIKEY;
 
-int Tin = 0, Hin = 0, CO2 = 0, LS = 0;
+int Tin = 0, Hin = 0, CO2 = 0, LS = 0, Hex=0, Tex=0;
 bool test;
 
 void setup() {  // put your setup code here, to run once:
   WiFi.mode(WIFI_STA);
   ThingSpeak.begin(client);
 
-  analogWrite(E1W, 125);
+  analogWrite(E1W, 60);
   pinMode(RAD, OUTPUT);
-  pinMode(UV_probe, INPUT);
   Serial.begin(9600);
   lcd.begin(16, 2);
 
@@ -113,14 +112,14 @@ void loop() {  // put your main code here, to run repeatedly:
   }
   Serial.println("\nConnected.");
   sensor_in();
-  /*if (LS < 6) {
+  if (LS < 6) {
     test = true;
   } else {
     test = false;
-  }*/
-  if (Tin <= 20) {
+  }
+  if (Tin <= 22) {
     digitalWrite(RAD, HIGH);
-  } else if (Tin >= 22) {
+  } else if (Tin >= 24) {
     fan(200, test);
   }
   if (CO2 >= 200) {
@@ -131,14 +130,23 @@ void loop() {  // put your main code here, to run repeatedly:
     fan(200, test);
   }
 
-  if (Tin > 18 && Tin < 22 && Hin < 70 && CO2 < 200) {
+  if (Tin > 22 && Tin < 24 && Hin < 70 && CO2 < 400) {
     fan_off();
+    RPM = 0;
     digitalWrite(RAD, LOW);
   }
 }
 
 void sensor_in() {
   uint8_t RADS;
+  statusCode = ThingSpeak.readMultipleFields(weatherStationChannelNumber);
+    
+    if(statusCode == 200)
+    {
+      Hex=ThingSpeak.getFieldAsInt(field[6]);
+      Tex=ThingSpeak.getFieldAsInt(field[7]);
+      LS=ThingSpeak.getFieldAsInt(field[3]);
+    }
   DHT.read(DHT11in_PIN);
   int quality = sensor.slope();
   lcd.clear();
@@ -159,7 +167,7 @@ void sensor_in() {
   lcd.print(sensor.getValue());
   lcd.setCursor(10, 1);
   lcd.print("UV: ");
-  uint8_t UV_value = (analogRead(UV_probe) / 409);
+  
   lcd.print(UV_value);
   if (quality == AirQualitySensor::FORCE_SIGNAL) {
     Serial.print("High pollution!, Force signal active.");
@@ -184,7 +192,6 @@ else{
   ThingSpeak.setField(1, Tin);
   ThingSpeak.setField(2, Hin);
   ThingSpeak.setField(3, CO2);
-  ThingSpeak.setField(4, LS);
   ThingSpeak.setField(5, RPM);
   ThingSpeak.setField(8, RADS);
   int x = ThingSpeak.writeFields(myChannelNumber, myWriteAPIKey);
@@ -194,6 +201,7 @@ else{
     Serial.println("Problem updating channel. HTTP error code " + String(x));
   }
 
+  
   delay(1000);
 }
 
