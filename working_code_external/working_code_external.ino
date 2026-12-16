@@ -1,8 +1,8 @@
 #include <DFRobot_DHT11.h>
 DFRobot_DHT11 DHT;
-#define DHT11in_PIN 12
+#define DHT11in_PIN 32
 
-const int UV_probe = 26;
+const int UV_probe = 33;
 #include <WiFi.h>
 #include "secrets.h"
 #include "ThingSpeak.h"
@@ -43,6 +43,7 @@ Tex=DHT.temperature;
 ThingSpeak.setField(4, UV);
 ThingSpeak.setField(6, Hex);
 ThingSpeak.setField(7, Tex);
+Serial.print(Hex)
 
 int x = ThingSpeak.writeFields(myChannelNumber, myWriteAPIKey);
   if (x == 200) {

@@ -36,14 +36,14 @@ rgb_lcd lcd;
 
 #include <DFRobot_DHT11.h>
 DFRobot_DHT11 DHT;
-#define DHT11in_PIN 12
+#define DHT11in_PIN 14
 
 #include "Air_Quality_Sensor.h"
 AirQualitySensor sensor(33);
 int E1W = 16;
 int E2F = 17;
 
-const int RAD = 5;
+const int RAD = 25;
 bool fan_stat;
 int RPM;
 
@@ -54,6 +54,7 @@ int RPM;
 char pass[] = SECRET_PASS;  // your network password
 int keyIndex = 0;           // your network key Index number (needed only for WEP)
 WiFiClient client;
+int statusCode = 0;
 int field[8] = {1,2,3,4,5,6,7,8};
 
 unsigned long myChannelNumber = SECRET_CH_ID;
@@ -97,12 +98,8 @@ void setup() {  // put your setup code here, to run once:
   server.onNotFound(handleNotFound);
 
   server.begin();
-  Serial.println("HTTP server started");
-}
-
-void loop() {  // put your main code here, to run repeatedly:
-  server.handleClient();
-  delay(2);
+  Serial.println("HTTP server started");  
+  
   Serial.print("Attempting to connect to SSID: ");
   Serial.println(SECRET_SSID);
   while (WiFi.status() != WL_CONNECTED) {
@@ -111,13 +108,18 @@ void loop() {  // put your main code here, to run repeatedly:
     delay(5000);
   }
   Serial.println("\nConnected.");
+}
+
+void loop() {  // put your main code here, to run repeatedly:
+  server.handleClient();
+  delay(2);
   sensor_in();
   if (LS < 6) {
     test = true;
   } else {
     test = false;
   }
-  if (Tin <= 22) {
+  if (Tin <= 20) {
     digitalWrite(RAD, HIGH);
   } else if (Tin >= 24) {
     fan(200, test);
@@ -139,7 +141,7 @@ void loop() {  // put your main code here, to run repeatedly:
 
 void sensor_in() {
   uint8_t RADS;
-  statusCode = ThingSpeak.readMultipleFields(weatherStationChannelNumber);
+  statusCode = ThingSpeak.readMultipleFields(myChannelNumber);
     
     if(statusCode == 200)
     {
@@ -168,7 +170,7 @@ void sensor_in() {
   lcd.setCursor(10, 1);
   lcd.print("UV: ");
   
-  lcd.print(UV_value);
+  lcd.print(LS);
   if (quality == AirQualitySensor::FORCE_SIGNAL) {
     Serial.print("High pollution!, Force signal active.");
   } else if (quality == AirQualitySensor::HIGH_POLLUTION) {
@@ -182,7 +184,6 @@ void sensor_in() {
   Tin = DHT.temperature;
   Hin = DHT.humidity;
   CO2 = sensor.getValue();
-  LS = UV_value;
 if(RAD==HIGH){
   RADS=1;
 }

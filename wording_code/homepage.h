@@ -23,19 +23,19 @@ String homePagePart_home = F(R"=====(
         
             <div id="inside">
             <div class="setting">Internal Temperature:</div> 
-                <iframe width="450" height="260" style="border: 1px solid #cccccc;" src="https://thingspeak.com/channels/3599952/charts/1?bgcolor=%23ffffff&color=%23d62020&dynamic=true&results=60&title=Internal+Temperature&type=line&xaxis=Time&yaxis=Temp+%28C%29"></iframe>
+                <iframe width="450" height="260" style="border: 1px solid #cccccc;" src="https://thingspeak.com/channels/3599952/charts/1?bgcolor=%23ffffff&color=%23d62020&dynamic=true&results=20&title=Internal+Temperature&type=line&xaxis=Time&yaxis=Temp+%28C%29"></iframe>
             </span>
             <br><br>
             <div class="setting">Internal Humidity:</div>
-                <iframe width="450" height="260" style="border: 1px solid #cccccc;" src="https://thingspeak.com/channels/3599952/charts/2?bgcolor=%23ffffff&color=%23d62020&dynamic=true&results=60&title=Internal+Humidity&type=line&xaxis=Time&yaxis=Humidity+%28%25%29"></iframe>
+                <iframe width="450" height="260" style="border: 1px solid #cccccc;" src="https://thingspeak.com/channels/3599952/charts/2?bgcolor=%23ffffff&color=%23d62020&dynamic=true&max=100&min=0&results=20&title=Internal+Humidity&type=line&xaxis=Time&yaxis=Humidity+%28%25%29"></iframe>
             </span>  
             <br><br>
             <div class="setting">External Temperature:</div>
-                <iframe width="450" height="260" style="border: 1px solid #cccccc;" src="https://thingspeak.com/channels/3599952/charts/8?bgcolor=%23ffffff&color=%23d62020&dynamic=true&results=60&title=External+Temperature&type=line&xaxis=Time&yaxis=Temp+%28C%29"></iframe>
+                <iframe width="450" height="260" style="border: 1px solid #cccccc;" src="https://thingspeak.com/channels/3599952/charts/8?bgcolor=%23ffffff&color=%23d62020&dynamic=true&results=20&title=External+Temperature&type=line&xaxis=Time&yaxis=Temp+%28C%29"></iframe>
                 </span>
             <br><br>
             <div class="setting">External Humidity:</div>
-                <iframe width="450" height="260" style="border: 1px solid #cccccc;" src="https://thingspeak.com/channels/3599952/charts/7?bgcolor=%23ffffff&color=%23d62020&dynamic=true&results=60&title=External+Humidity&type=line&xaxis=Time&yaxis=Humidity+%28%25%29"></iframe>
+                <iframe width="450" height="260" style="border: 1px solid #cccccc;" src="https://thingspeak.com/channels/3599952/charts/7?bgcolor=%23ffffff&color=%23d62020&dynamic=true&results=20&title=External+Humidity&type=line&xaxis=Time&yaxis=Humidity+%28%25%29"></iframe>
                 </span>   
             <br><br>
             </div>
@@ -44,15 +44,19 @@ String homePagePart_home = F(R"=====(
             <div id="common">
             <div class="setting">Carbon sensor</div>
             <span id="carbon"> 
-                    <iframe width="450" height="260" style="border: 1px solid #cccccc;" src="https://thingspeak.com/channels/3599952/charts/3?bgcolor=%23ffffff&color=%23d62020&dynamic=true&results=60&title=CO2+Sensor&type=line&xaxis=Time&yaxis=CO2+%28PPM%29"></iframe>
+                    <iframe width="450" height="260" style="border: 1px solid #cccccc;" src="https://thingspeak.com/channels/3599952/charts/3?bgcolor=%23ffffff&color=%23d62020&dynamic=true&results=20&title=CO2+Sensor&type=line&xaxis=Time&yaxis=CO2+%28PPM%29"></iframe>
             </span>
                 <br><br>
-            <span id="">Fan speed: 
-                <iframe width="450" height="260" style="border: 1px solid #cccccc;" src="https://thingspeak.com/channels/3599952/charts/5?bgcolor=%23ffffff&color=%23d62020&dynamic=true&results=60&title=Fan+speed&type=line&xaxis=Time&yaxis=speed+%28RPM%29"></iframe>
+            <div id="">Fan speed:<div>
+                <iframe width="450" height="260" style="border: 1px solid #cccccc;" src="https://thingspeak.com/channels/3599952/charts/5?bgcolor=%23ffffff&color=%23d62020&dynamic=true&results=20&title=Fan+speed&type=line&xaxis=Time&yaxis=speed+%28RPM%29"></iframe>
                 </span>
             <br><br>
+            <div id="">Light level:<div>
+            <iframe width="450" height="260" style="border: 1px solid #cccccc;" src="https://thingspeak.com/channels/3599952/charts/4?bgcolor=%23ffffff&color=%23d62020&dynamic=true&results=20&title=Light+Sensor&type=line&xaxis=Time&yaxis=Light+%28UV+scale%29"></iframe>
+            </span>
+            <br><br>
             <div class="setting">Heater status:</div>
-                <iframe width="450" height="260" style="border: 1px solid #cccccc;" src="https://thingspeak.com/channels/3599952/widgets/1341276"></iframe>
+                <iframe width="450" height="260" style="border: 1px solid #cccccc;" src="https://thingspeak.com/channels/3599952/widgets/1343728"></iframe>
             </span>
             
     </div>
